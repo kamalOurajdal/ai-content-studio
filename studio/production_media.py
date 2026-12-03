@@ -33,7 +33,9 @@ def plan(directory, p, r):
         return json.loads(out.read_text())
     family = os.getenv("STUDIO_VISUAL_PROVIDER", "procedural")
     voice = os.getenv("STUDIO_VOICE_PROVIDER", "flite")
-    profile = json.loads((ROOT / "config/quality-profiles.json").read_text())[p["profile"]]
+    profile = json.loads((ROOT / "config/quality-profiles.json").read_text())[
+        p["profile"]
+    ]
     result = {"visual": family, "voice": voice, "scenes": {}, "profile": profile}
     access = Access.from_env()
     if family != "procedural":
@@ -50,7 +52,8 @@ def plan(directory, p, r):
             raise ValueError("Unknown narration provider")
         access.check("elevenlabs", paid=True)
         result["voice_profile"] = VoiceProfile(
-            voice_id=os.environ["STUDIO_LICENSED_VOICE_ID"], model_id=os.environ["STUDIO_VOICE_MODEL"]
+            voice_id=os.environ["STUDIO_LICENSED_VOICE_ID"],
+            model_id=os.environ["STUDIO_VOICE_MODEL"],
         ).model_dump()
         rate = positive("STUDIO_VOICE_USD_PER_1K_CHARACTERS")
     for index, scene in enumerate(r["scenes"]):
@@ -64,7 +67,9 @@ def plan(directory, p, r):
             )
             row["visual"] = {"request": request.model_dump(), "quote": str(quote)}
         if voice != "flite":
-            price = (rate * len(scene["narration"]) / 1000).quantize(Decimal(".0001"), rounding=ROUND_CEILING)
+            price = (rate * len(scene["narration"]) / 1000).quantize(
+                Decimal(".0001"), rounding=ROUND_CEILING
+            )
             row["voice"] = {
                 "quote": str(price),
                 "text": scene["narration"],
@@ -78,17 +83,25 @@ def plan(directory, p, r):
         for sid, row in result["scenes"].items():
             if not row:
                 continue
-            if sum(Decimal(job["quote"]) for job in row.values()) > positive("STUDIO_MAX_SCENE_USD"):
+            if sum(Decimal(job["quote"]) for job in row.values()) > positive(
+                "STUDIO_MAX_SCENE_USD"
+            ):
                 raise Problem(409, "Scene budget exhausted")
             for kind, job in row.items():
-                job["fingerprint"] = digest([kind, {k: v for k, v in job.items() if k != "quote"}])
+                job["fingerprint"] = digest(
+                    [kind, {k: v for k, v in job.items() if k != "quote"}]
+                )
                 job["key"] = f"media/{p['id']}/{kind}/{job['fingerprint']}"
                 cached = settings().data / "paid-cache" / p["id"] / job["fingerprint"]
                 job["cost_id"] = reserve(
                     c,
                     p,
                     r,
-                    Decimal(0) if (cached / "done.json").is_file() else Decimal(job["quote"]),
+                    (
+                        Decimal(0)
+                        if (cached / "done.json").is_file()
+                        else Decimal(job["quote"])
+                    ),
                     f"{kind}/{sid}",
                 )
     temp = out.with_suffix(".tmp")
@@ -103,7 +116,9 @@ def charge_state(p, r, job, state, **usage):
         if state == "submitted":
             check(current, r["version"], {"GENERATING_ASSETS", "GENERATING_AUDIO"})
         row = (
-            c.execute(select(t.costs).where(t.costs.c.id == job["cost_id"]).with_for_update())
+            c.execute(
+                select(t.costs).where(t.costs.c.id == job["cost_id"]).with_for_update()
+            )
             .mappings()
             .one()
         )
@@ -114,26 +129,35 @@ def charge_state(p, r, job, state, **usage):
             state = "reused"
         if state == "submitted":
             c.execute(
-                select(t.workspaces.c.id).where(t.workspaces.c.id == p["workspace_id"]).with_for_update()
+                select(t.workspaces.c.id)
+                .where(t.workspaces.c.id == p["workspace_id"])
+                .with_for_update()
             )
             active = c.scalars(
                 select(t.costs.c.usage).where(
-                    t.costs.c.workspace_id == p["workspace_id"], t.costs.c.id != row["id"]
+                    t.costs.c.workspace_id == p["workspace_id"],
+                    t.costs.c.id != row["id"],
                 )
             ).all()
             if sum(x.get("state") == "submitted" for x in active) >= int(
                 os.getenv("STUDIO_PAID_CONCURRENCY", "2")
             ):
                 raise Problem(429, "Paid provider concurrency exhausted")
-        fields = {"usage": {**recorded, **usage, "state": state, "operation": job["key"]}}
+        fields = {
+            "usage": {**recorded, **usage, "state": state, "operation": job["key"]}
+        }
         if state in {"rejected", "reused"}:
             fields["reserved_usd"] = 0
-        c.execute(t.costs.update().where(t.costs.c.id == job["cost_id"]).values(**fields))
+        c.execute(
+            t.costs.update().where(t.costs.c.id == job["cost_id"]).values(**fields)
+        )
 
 
 async def asset_bytes(client, url, target, hosts):
     hosted_asset(url, hosts)
-    async with client.stream("GET", url, follow_redirects=False, timeout=60) as response:
+    async with client.stream(
+        "GET", url, follow_redirects=False, timeout=60
+    ) as response:
         if response.status_code != 200:
             raise ValueError("Authorized media asset unavailable")
         with target.open("wb") as f:
@@ -150,7 +174,9 @@ async def prepare(directory, p, r, kind, plan, client=None):
             return await prepare(directory, p, r, kind, plan, http)
     journal = OperationJournal(engine())
     access = Access.from_env()
-    hosts = frozenset(filter(None, os.getenv("STUDIO_PROVIDER_MEDIA_HOSTS", "").split(",")))
+    hosts = frozenset(
+        filter(None, os.getenv("STUDIO_PROVIDER_MEDIA_HOSTS", "").split(","))
+    )
     outputs = []
     for scene in r["scenes"]:
         job = plan["scenes"].get(scene["id"], {}).get(kind)
@@ -167,21 +193,36 @@ async def prepare(directory, p, r, kind, plan, client=None):
                     req = SceneRequest.model_validate(job["request"])
                     handle = await queue.submit(job["key"], req)
                     charge_state(
-                        p, r, job, "submitted", request_id=str(handle.request_id), model=MODELS[req.family]
+                        p,
+                        r,
+                        job,
+                        "submitted",
+                        request_id=str(handle.request_id),
+                        model=MODELS[req.family],
                     )
                     deadline = time.monotonic() + 900
                     while await queue.status(handle) != "COMPLETED":
                         with tx() as c:
                             current = get_project(c, p["workspace_id"], p["id"])
-                        if current["version"] != r["version"] or current["status"] == "CANCELLED":
+                        if (
+                            current["version"] != r["version"]
+                            or current["status"] == "CANCELLED"
+                        ):
                             await queue.cancel(handle)
-                            raise Problem(409, "Generation cancelled; reconcile any provider usage")
+                            raise Problem(
+                                409,
+                                "Generation cancelled; reconcile any provider usage",
+                            )
                         if time.monotonic() > deadline:
-                            raise TimeoutError("Generation polling deadline; retry with the stored handle")
+                            raise TimeoutError(
+                                "Generation polling deadline; retry with the stored handle"
+                            )
                         await asyncio.sleep(4)
                     result = await queue.result(handle)
                     image = req.family == "flux"
-                    url = result["images"][0]["url"] if image else result["video"]["url"]
+                    url = (
+                        result["images"][0]["url"] if image else result["video"]["url"]
+                    )
                     source = cache / ("source.jpg" if image else "source.mp4")
                     await asset_bytes(client, url, source, hosts)
                     # Decode only a known file format from local storage, discard embedded audio and metadata.
@@ -247,7 +288,10 @@ async def prepare(directory, p, r, kind, plan, client=None):
                         "1",
                         cache / "clip.wav",
                     )
-                    put_json(cache / "words.json", [word.model_dump() for word in narration.words])
+                    put_json(
+                        cache / "words.json",
+                        [word.model_dump() for word in narration.words],
+                    )
                     info = {
                         "file": "clip.wav",
                         "characters": narration.characters,
@@ -275,13 +319,19 @@ def reconcile_cost(cost_id, actual, reference):
     if not actual.is_finite() or actual < 0 or not reference.strip():
         raise ValueError("Supply an actual amount and invoice reference")
     with tx(True) as c:
-        row = c.execute(select(t.costs).where(t.costs.c.id == cost_id).with_for_update()).mappings().one()
+        row = (
+            c.execute(select(t.costs).where(t.costs.c.id == cost_id).with_for_update())
+            .mappings()
+            .one()
+        )
         usage = row["usage"]
         if usage.get("state") == "reconciled":
             if row["actual_usd"] == actual and usage.get("invoice") == reference:
                 return
             raise Problem(409, "Cost already reconciled to a different invoice entry")
-        if not row["provider"].startswith(("visual/", "voice/", "research/")) or usage.get("state") not in {
+        if not row["provider"].startswith(
+            ("visual/", "voice/", "research/")
+        ) or usage.get("state") not in {
             "submitted",
             "awaiting_invoice",
         }:
