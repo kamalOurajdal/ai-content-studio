@@ -31,7 +31,9 @@ operations = Table(
     Column("attempt", String(36), nullable=False),
     Column("state", String(20), nullable=False),
     Column("receipt", JSON),
-    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column(
+        "updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()
+    ),
 )
 
 
@@ -54,9 +56,15 @@ class OperationJournal:
             pass
         with self.engine.begin() as connection:
             table = operations.c
-            row = connection.execute(select(operations).where(table.operation_key == key)).mappings().one()
+            row = (
+                connection.execute(select(operations).where(table.operation_key == key))
+                .mappings()
+                .one()
+            )
             if row["fingerprint"] != fingerprint:
-                raise ValueError("Operation key is already bound to different content or settings")
+                raise ValueError(
+                    "Operation key is already bound to different content or settings"
+                )
             if row["state"] == "accepted":
                 return row["receipt"]
             if row["state"] == "rejected":
@@ -75,7 +83,9 @@ class OperationJournal:
                     return None
             raise OutcomeUnknown("Existing submission requires reconciliation")
 
-    def _finish(self, key: str, attempt: str, state: str, receipt: dict | None = None) -> None:
+    def _finish(
+        self, key: str, attempt: str, state: str, receipt: dict | None = None
+    ) -> None:
         with self.engine.begin() as connection:
             changed = connection.execute(
                 update(operations)
@@ -89,12 +99,16 @@ class OperationJournal:
             if changed != 1:
                 raise OutcomeUnknown("Submission ownership changed during persistence")
 
-    async def execute(self, key: str, intent: dict, submit: Callable[[], Awaitable[dict]]) -> dict:
+    async def execute(
+        self, key: str, intent: dict, submit: Callable[[], Awaitable[dict]]
+    ) -> dict:
         """Use a stable workspace/project/version/scene/action key across Temporal retries."""
         if not 1 <= len(key) <= 240:
             raise ValueError("Operation key length must be 1–240 characters")
         fingerprint = hashlib.sha256(
-            json.dumps(intent, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+            json.dumps(
+                intent, sort_keys=True, separators=(",", ":"), allow_nan=False
+            ).encode()
         ).hexdigest()
         attempt = str(uuid4())
         receipt = self._claim(key, fingerprint, attempt)
