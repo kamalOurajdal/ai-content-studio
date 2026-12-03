@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "geometry": true,
+    "format": true,
+    "frame_rate": true,
+    "av_sync": true,
+    "duration": true,
+    "loudness": true,
+    "peak": true,
+    "black_frames": true,
+    "motion": true,
+    "silence": true,
+    "captions": true
+  },
+  "issues": [],
+  "duration_seconds": 71.3,
+  "width": 1080,
+  "height": 1920,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -4.51,
+  "editorial_review": "required",
+  "visual_evaluation": "operator review",
+  "sha256": "6e26eb35e8daf6ff6ed0b9dae441db30107a0b32b7660932d8a7d03f64af7a33"
+}

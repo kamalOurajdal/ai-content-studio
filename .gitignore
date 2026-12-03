@@ -1,0 +1,16 @@
+.venv/
+.tools/
+.env
+.studio/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.angular/
+*.tsbuildinfo
+.aws
+.codex/
+.agents/
+.vscode/

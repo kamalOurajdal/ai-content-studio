@@ -1,0 +1,26 @@
+x-object-settings: &object-settings
+  STORAGE_BUCKET: studio-media
+  S3_ENDPOINT: http://objects:8333
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://127.0.0.1:8333}
+  AWS_ACCESS_KEY_ID: studio-storage
+  AWS_SECRET_ACCESS_KEY: ${STUDIO_OBJECT_SECRET:?Set a separate object storage secret}
+  AWS_DEFAULT_REGION: us-east-1
+services:
+  objects:
+    image: chrislusf/seaweedfs:4.56
+    command: ["mini","-dir=/data"]
+    restart: unless-stopped
+    environment:
+      S3_BUCKET: studio-media
+      AWS_ACCESS_KEY_ID: studio-storage
+      AWS_SECRET_ACCESS_KEY: ${STUDIO_OBJECT_SECRET:?}
+    ports: ["127.0.0.1:8333:8333"]
+    volumes: ["objects:/data"]
+  api:
+    environment: *object-settings
+  worker:
+    environment: *object-settings
+  render:
+    environment: *object-settings
+volumes:
+  objects:

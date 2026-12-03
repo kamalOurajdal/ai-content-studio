@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": 1,
+  "title": "Why does the Moon always show us the same face?",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "A familiar face",
+      "narration": "Pick a dark marking on the Moon tonight. Look for it again next month. The bright edge will have moved, yet the same familiar markings will still face you.",
+      "variant": "orbit",
+      "seed": 107789154,
+      "startFrame": 0,
+      "durationFrames": 310
+    },
+    {
+      "id": "scene-2",
+      "title": "A moving viewpoint",
+      "narration": "Picture a chair in the middle of an empty room. Walk a circle around it, keeping your nose pointed at the seat. Halfway around, pause and look over your shoulder.",
+      "variant": "surface",
+      "seed": 36812273,
+      "startFrame": 310,
+      "durationFrames": 343
+    },
+    {
+      "id": "scene-3",
+      "title": "One turn",
+      "narration": "You are facing the opposite wall. Finish the circle and you have turned your body completely around. Keeping one face toward the chair required a full rotation.",
+      "variant": "alignment",
+      "seed": 5636375,
+      "startFrame": 653,
+      "durationFrames": 340
+    },
+    {
+      "id": "scene-4",
+      "title": "The lunar clock",
+      "narration": "Earth and the Moon follow that same geometry. The Moon takes about twenty seven days to turn once on its axis. In that time it also completes one trip around Earth.",
+      "variant": "orbit",
+      "seed": 216711460,
+      "startFrame": 993,
+      "durationFrames": 344
+    },
+    {
+      "id": "scene-5",
+      "title": "Across the horizon",
+      "narration": "Now imagine standing on the far side. Sunlight reaches that landscape too. Far side describes its position relative to Earth. A name that sounds like permanent midnight actually describes a viewing angle.",
+      "variant": "surface",
+      "seed": 119234733,
+      "startFrame": 1337,
+      "durationFrames": 453
+    },
+    {
+      "id": "scene-6",
+      "title": "Look again",
+      "narration": "Next time you find that familiar marking, let it stand in for the nose in our experiment. Its steady gaze is a sign of motion. A whole rotating world is keeping time.",
+      "variant": "alignment",
+      "seed": 61354393,
+      "startFrame": 1790,
+      "durationFrames": 348
+    }
+  ],
+  "captions": [
+    {
+      "text": "Pick a dark marking on",
+      "startFrame": 7,
+      "endFrame": 52
+    },
+    {
+      "text": "the Moon tonight.",
+      "startFrame": 51,
+      "endFrame": 80
+    },
+    {
+      "text": "Look for it again next",
+      "startFrame": 83,
+      "endFrame": 122
+    },
+    {
+      "text": "month.",
+      "startFrame": 122,
+      "endFrame": 136
+    },
+    {
+      "text": "The bright edge will have",
+      "startFrame": 139,
+      "endFrame": 173
+    },
+    {
+      "text": "moved,",
+      "startFrame": 173,
+      "endFrame": 186
+    },
+    {
+      "text": "yet the same familiar markings",
+      "startFrame": 190,
+      "endFrame": 249
+    },
+    {
+      "text": "will still face you.",
+      "startFrame": 248,
+      "endFrame": 294
+    },
+    {
+      "text": "Picture a chair in the",
+      "startFrame": 317,
+      "endFrame": 355
+    },
+    {
+      "text": "middle of an empty room.",
+      "startFrame": 355,
+      "endFrame": 400
+    },
+    {
+      "text": "Walk a circle around it,",
+      "startFrame": 403,
+      "endFrame": 453
+    },
+    {
+      "text": "keeping your nose pointed at",
+      "startFrame": 457,
+      "endFrame": 512
+    },
+    {
+      "text": "the seat.",
+      "startFrame": 511,
+      "endFrame": 524
+    },
+    {
+      "text": "Halfway around,",
+      "startFrame": 527,
+      "endFrame": 568
+    },
+    {
+      "text": "pause and look over your",
+      "startFrame": 572,
+      "endFrame": 619
+    },
+    {
+      "text": "shoulder.",
+      "startFrame": 619,
+      "endFrame": 639
+    },
+    {
+      "text": "You are facing the opposite",
+      "startFrame": 661,
+      "endFrame": 716
+    },
+    {
+      "text": "wall.",
+      "startFrame": 716,
+      "endFrame": 723
+    },
+    {
+      "text": "Finish the circle and you",
+      "startFrame": 727,
+      "endFrame": 775
+    },
+    {
+      "text": "have turned your body completely",
+      "startFrame": 774,
+      "endFrame": 836
+    },
+    {
+      "text": "around.",
+      "startFrame": 836,
+      "endFrame": 857
+    },
+    {
+      "text": "Keeping one face toward the",
+      "startFrame": 861,
+      "endFrame": 915
+    },
+    {
+      "text": "chair required a full rotation.",
+      "startFrame": 914,
+      "endFrame": 979
+    },
+    {
+      "text": "Earth and the Moon follow",
+      "startFrame": 1000,
+      "endFrame": 1045
+    },
+    {
+      "text": "that same geometry.",
+      "startFrame": 1045,
+      "endFrame": 1092
+    },
+    {
+      "text": "The Moon takes about twenty",
+      "startFrame": 1098,
+      "endFrame": 1149
+    },
+    {
+      "text": "seven days to turn once",
+      "startFrame": 1148,
+      "endFrame": 1194
+    },
+    {
+      "text": "on its axis.",
+      "startFrame": 1193,
+      "endFrame": 1224
+    },
+    {
+      "text": "In that time it also",
+      "startFrame": 1227,
+      "endFrame": 1264
+    },
+    {
+      "text": "completes one trip around Earth.",
+      "startFrame": 1264,
+      "endFrame": 1325
+    },
+    {
+      "text": "Now imagine standing on the",
+      "startFrame": 1345,
+      "endFrame": 1403
+    },
+    {
+      "text": "far side.",
+      "startFrame": 1402,
+      "endFrame": 1426
+    },
+    {
+      "text": "Sunlight reaches that landscape",
+      "startFrame": 1430,
+      "endFrame": 1495
+    },
+    {
+      "text": "too.",
+      "startFrame": 1494,
+      "endFrame": 1502
+    },
+    {
+      "text": "Far side describes its position",
+      "startFrame": 1507,
+      "endFrame": 1580
+    },
+    {
+      "text": "relative to Earth.",
+      "startFrame": 1579,
+      "endFrame": 1610
+    },
+    {
+      "text": "A name that sounds like",
+      "startFrame": 1614,
+      "endFrame": 1663
+    },
+    {
+      "text": "permanent midnight actually",
+      "startFrame": 1663,
+      "endFrame": 1721
+    },
+    {
+      "text": "describes a viewing angle.",
+      "startFrame": 1720,
+      "endFrame": 1776
+    },
+    {
+      "text": "Next time you find that",
+      "startFrame": 1798,
+      "endFrame": 1846
+    },
+    {
+      "text": "familiar marking,",
+      "startFrame": 1846,
+      "endFrame": 1882
+    },
+    {
+      "text": "let it stand in for",
+      "startFrame": 1886,
+      "endFrame": 1920
+    },
+    {
+      "text": "the nose in our experiment.",
+      "startFrame": 1919,
+      "endFrame": 1969
+    },
+    {
+      "text": "Its steady gaze is a",
+      "startFrame": 1973,
+      "endFrame": 2011
+    },
+    {
+      "text": "sign of motion.",
+      "startFrame": 2010,
+      "endFrame": 2043
+    },
+    {
+      "text": "A whole rotating world is",
+      "startFrame": 2047,
+      "endFrame": 2090
+    },
+    {
+      "text": "keeping time.",
+      "startFrame": 2089,
+      "endFrame": 2125
+    }
+  ],
+  "captionStyle": "highlight",
+  "words": [
+    {
+      "text": "Pick",
+      "startFrame": 7,
+      "endFrame": 17
+    },
+    {
+      "text": "a",
+      "startFrame": 16,
+      "endFrame": 18
+    },
+    {
+      "text": "dark",
+      "startFrame": 18,
+      "endFrame": 29
+    },
+    {
+      "text": "marking",
+      "startFrame": 28,
+      "endFrame": 45
+    },
+    {
+      "text": "on",
+      "startFrame": 44,
+      "endFrame": 52
+    },
+    {
+      "text": "the",
+      "startFrame": 51,
+      "endFrame": 54
+    },
+    {
+      "text": "Moon",
+      "startFrame": 53,
+      "endFrame": 63
+    },
+    {
+      "text": "tonight.",
+      "startFrame": 63,
+      "endFrame": 80
+    },
+    {
+      "text": "Look",
+      "startFrame": 83,
+      "endFrame": 88
+    },
+    {
+      "text": "for",
+      "startFrame": 88,
+      "endFrame": 95
+    },
+    {
+      "text": "it",
+      "startFrame": 95,
+      "endFrame": 98
+    },
+    {
+      "text": "again",
+      "startFrame": 98,
+      "endFrame": 108
+    },
+    {
+      "text": "next",
+      "startFrame": 107,
+      "endFrame": 122
+    },
+    {
+      "text": "month.",
+      "startFrame": 122,
+      "endFrame": 136
+    },
+    {
+      "text": "The",
+      "startFrame": 139,
+      "endFrame": 143
+    },
+    {
+      "text": "bright",
+      "startFrame": 142,
+      "endFrame": 155
+    },
+    {
+      "text": "edge",
+      "startFrame": 154,
+      "endFrame": 160
+    },
+    {
+      "text": "will",
+      "startFrame": 160,
+      "endFrame": 166
+    },
+    {
+      "text": "have",
+      "startFrame": 165,
+      "endFrame": 173
+    },
+    {
+      "text": "moved,",
+      "startFrame": 173,
+      "endFrame": 186
+    },
+    {
+      "text": "yet",
+      "startFrame": 190,
+      "endFrame": 198
+    },
+    {
+      "text": "the",
+      "startFrame": 197,
+      "endFrame": 201
+    },
+    {
+      "text": "same",
+      "startFrame": 200,
+      "endFrame": 213
+    },
+    {
+      "text": "familiar",
+      "startFrame": 213,
+      "endFrame": 230
+    },
+    {
+      "text": "markings",
+      "startFrame": 229,
+      "endFrame": 249
+    },
+    {
+      "text": "will",
+      "startFrame": 248,
+      "endFrame": 254
+    },
+    {
+      "text": "still",
+      "startFrame": 253,
+      "endFrame": 264
+    },
+    {
+      "text": "face",
+      "startFrame": 264,
+      "endFrame": 281
+    },
+    {
+      "text": "you.",
+      "startFrame": 281,
+      "endFrame": 294
+    },
+    {
+      "text": "Picture",
+      "startFrame": 317,
+      "endFrame": 336
+    },
+    {
+      "text": "a",
+      "startFrame": 335,
+      "endFrame": 337
+    },
+    {
+      "text": "chair",
+      "startFrame": 336,
+      "endFrame": 349
+    },
+    {
+      "text": "in",
+      "startFrame": 348,
+      "endFrame": 353
+    },
+    {
+      "text": "the",
+      "startFrame": 353,
+      "endFrame": 355
+    },
+    {
+      "text": "middle",
+      "startFrame": 355,
+      "endFrame": 367
+    },
+    {
+      "text": "of",
+      "startFrame": 367,
+      "endFrame": 370
+    },
+    {
+      "text": "an",
+      "startFrame": 370,
+      "endFrame": 374
+    },
+    {
+      "text": "empty",
+      "startFrame": 373,
+      "endFrame": 387
+    },
+    {
+      "text": "room.",
+      "startFrame": 387,
+      "endFrame": 400
+    },
+    {
+      "text": "Walk",
+      "startFrame": 403,
+      "endFrame": 413
+    },
+    {
+      "text": "a",
+      "startFrame": 413,
+      "endFrame": 415
+    },
+    {
+      "text": "circle",
+      "startFrame": 414,
+      "endFrame": 431
+    },
+    {
+      "text": "around",
+      "startFrame": 430,
+      "endFrame": 447
+    },
+    {
+      "text": "it,",
+      "startFrame": 446,
+      "endFrame": 453
+    },
+    {
+      "text": "keeping",
+      "startFrame": 457,
+      "endFrame": 472
+    },
+    {
+      "text": "your",
+      "startFrame": 472,
+      "endFrame": 478
+    },
+    {
+      "text": "nose",
+      "startFrame": 478,
+      "endFrame": 489
+    },
+    {
+      "text": "pointed",
+      "startFrame": 488,
+      "endFrame": 507
+    },
+    {
+      "text": "at",
+      "startFrame": 506,
+      "endFrame": 512
+    },
+    {
+      "text": "the",
+      "startFrame": 511,
+      "endFrame": 514
+    },
+    {
+      "text": "seat.",
+      "startFrame": 514,
+      "endFrame": 524
+    },
+    {
+      "text": "Halfway",
+      "startFrame": 527,
+      "endFrame": 548
+    },
+    {
+      "text": "around,",
+      "startFrame": 547,
+      "endFrame": 568
+    },
+    {
+      "text": "pause",
+      "startFrame": 572,
+      "endFrame": 586
+    },
+    {
+      "text": "and",
+      "startFrame": 585,
+      "endFrame": 592
+    },
+    {
+      "text": "look",
+      "startFrame": 592,
+      "endFrame": 599
+    },
+    {
+      "text": "over",
+      "startFrame": 599,
+      "endFrame": 610
+    },
+    {
+      "text": "your",
+      "startFrame": 610,
+      "endFrame": 619
+    },
+    {
+      "text": "shoulder.",
+      "startFrame": 619,
+      "endFrame": 639
+    },
+    {
+      "text": "You",
+      "startFrame": 661,
+      "endFrame": 669
+    },
+    {
+      "text": "are",
+      "startFrame": 668,
+      "endFrame": 675
+    },
+    {
+      "text": "facing",
+      "startFrame": 675,
+      "endFrame": 696
+    },
+    {
+      "text": "the",
+      "startFrame": 696,
+      "endFrame": 702
+    },
+    {
+      "text": "opposite",
+      "startFrame": 702,
+      "endFrame": 716
+    },
+    {
+      "text": "wall.",
+      "startFrame": 716,
+      "endFrame": 723
+    },
+    {
+      "text": "Finish",
+      "startFrame": 727,
+      "endFrame": 745
+    },
+    {
+      "text": "the",
+      "startFrame": 744,
+      "endFrame": 747
+    },
+    {
+      "text": "circle",
+      "startFrame": 747,
+      "endFrame": 765
+    },
+    {
+      "text": "and",
+      "startFrame": 765,
+      "endFrame": 771
+    },
+    {
+      "text": "you",
+      "startFrame": 771,
+      "endFrame": 775
+    },
+    {
+      "text": "have",
+      "startFrame": 774,
+      "endFrame": 781
+    },
+    {
+      "text": "turned",
+      "startFrame": 780,
+      "endFrame": 792
+    },
+    {
+      "text": "your",
+      "startFrame": 791,
+      "endFrame": 797
+    },
+    {
+      "text": "body",
+      "startFrame": 797,
+      "endFrame": 810
+    },
+    {
+      "text": "completely",
+      "startFrame": 809,
+      "endFrame": 836
+    },
+    {
+      "text": "around.",
+      "startFrame": 836,
+      "endFrame": 857
+    },
+    {
+      "text": "Keeping",
+      "startFrame": 861,
+      "endFrame": 877
+    },
+    {
+      "text": "one",
+      "startFrame": 876,
+      "endFrame": 883
+    },
+    {
+      "text": "face",
+      "startFrame": 883,
+      "endFrame": 898
+    },
+    {
+      "text": "toward",
+      "startFrame": 898,
+      "endFrame": 912
+    },
+    {
+      "text": "the",
+      "startFrame": 911,
+      "endFrame": 915
+    },
+    {
+      "text": "chair",
+      "startFrame": 914,
+      "endFrame": 924
+    },
+    {
+      "text": "required",
+      "startFrame": 924,
+      "endFrame": 945
+    },
+    {
+      "text": "a",
+      "startFrame": 945,
+      "endFrame": 947
+    },
+    {
+      "text": "full",
+      "startFrame": 946,
+      "endFrame": 955
+    },
+    {
+      "text": "rotation.",
+      "startFrame": 954,
+      "endFrame": 979
+    },
+    {
+      "text": "Earth",
+      "startFrame": 1000,
+      "endFrame": 1012
+    },
+    {
+      "text": "and",
+      "startFrame": 1012,
+      "endFrame": 1018
+    },
+    {
+      "text": "the",
+      "startFrame": 1017,
+      "endFrame": 1020
+    },
+    {
+      "text": "Moon",
+      "startFrame": 1020,
+      "endFrame": 1029
+    },
+    {
+      "text": "follow",
+      "startFrame": 1028,
+      "endFrame": 1045
+    },
+    {
+      "text": "that",
+      "startFrame": 1045,
+      "endFrame": 1054
+    },
+    {
+      "text": "same",
+      "startFrame": 1054,
+      "endFrame": 1069
+    },
+    {
+      "text": "geometry.",
+      "startFrame": 1068,
+      "endFrame": 1092
+    },
+    {
+      "text": "The",
+      "startFrame": 1098,
+      "endFrame": 1102
+    },
+    {
+      "text": "Moon",
+      "startFrame": 1101,
+      "endFrame": 1113
+    },
+    {
+      "text": "takes",
+      "startFrame": 1112,
+      "endFrame": 1125
+    },
+    {
+      "text": "about",
+      "startFrame": 1124,
+      "endFrame": 1135
+    },
+    {
+      "text": "twenty",
+      "startFrame": 1135,
+      "endFrame": 1149
+    },
+    {
+      "text": "seven",
+      "startFrame": 1148,
+      "endFrame": 1161
+    },
+    {
+      "text": "days",
+      "startFrame": 1160,
+      "endFrame": 1168
+    },
+    {
+      "text": "to",
+      "startFrame": 1167,
+      "endFrame": 1173
+    },
+    {
+      "text": "turn",
+      "startFrame": 1172,
+      "endFrame": 1184
+    },
+    {
+      "text": "once",
+      "startFrame": 1183,
+      "endFrame": 1194
+    },
+    {
+      "text": "on",
+      "startFrame": 1193,
+      "endFrame": 1198
+    },
+    {
+      "text": "its",
+      "startFrame": 1198,
+      "endFrame": 1208
+    },
+    {
+      "text": "axis.",
+      "startFrame": 1208,
+      "endFrame": 1224
+    },
+    {
+      "text": "In",
+      "startFrame": 1227,
+      "endFrame": 1233
+    },
+    {
+      "text": "that",
+      "startFrame": 1232,
+      "endFrame": 1240
+    },
+    {
+      "text": "time",
+      "startFrame": 1239,
+      "endFrame": 1249
+    },
+    {
+      "text": "it",
+      "startFrame": 1249,
+      "endFrame": 1252
+    },
+    {
+      "text": "also",
+      "startFrame": 1252,
+      "endFrame": 1264
+    },
+    {
+      "text": "completes",
+      "startFrame": 1264,
+      "endFrame": 1287
+    },
+    {
+      "text": "one",
+      "startFrame": 1287,
+      "endFrame": 1294
+    },
+    {
+      "text": "trip",
+      "startFrame": 1293,
+      "endFrame": 1303
+    },
+    {
+      "text": "around",
+      "startFrame": 1303,
+      "endFrame": 1316
+    },
+    {
+      "text": "Earth.",
+      "startFrame": 1315,
+      "endFrame": 1325
+    },
+    {
+      "text": "Now",
+      "startFrame": 1345,
+      "endFrame": 1356
+    },
+    {
+      "text": "imagine",
+      "startFrame": 1356,
+      "endFrame": 1376
+    },
+    {
+      "text": "standing",
+      "startFrame": 1375,
+      "endFrame": 1393
+    },
+    {
+      "text": "on",
+      "startFrame": 1393,
+      "endFrame": 1401
+    },
+    {
+      "text": "the",
+      "startFrame": 1400,
+      "endFrame": 1403
+    },
+    {
+      "text": "far",
+      "startFrame": 1402,
+      "endFrame": 1414
+    },
+    {
+      "text": "side.",
+      "startFrame": 1413,
+      "endFrame": 1426
+    },
+    {
+      "text": "Sunlight",
+      "startFrame": 1430,
+      "endFrame": 1449
+    },
+    {
+      "text": "reaches",
+      "startFrame": 1448,
+      "endFrame": 1463
+    },
+    {
+      "text": "that",
+      "startFrame": 1463,
+      "endFrame": 1472
+    },
+    {
+      "text": "landscape",
+      "startFrame": 1471,
+      "endFrame": 1495
+    },
+    {
+      "text": "too.",
+      "startFrame": 1494,
+      "endFrame": 1502
+    },
+    {
+      "text": "Far",
+      "startFrame": 1507,
+      "endFrame": 1514
+    },
+    {
+      "text": "side",
+      "startFrame": 1514,
+      "endFrame": 1530
+    },
+    {
+      "text": "describes",
+      "startFrame": 1529,
+      "endFrame": 1553
+    },
+    {
+      "text": "its",
+      "startFrame": 1552,
+      "endFrame": 1560
+    },
+    {
+      "text": "position",
+      "startFrame": 1559,
+      "endFrame": 1580
+    },
+    {
+      "text": "relative",
+      "startFrame": 1579,
+      "endFrame": 1596
+    },
+    {
+      "text": "to",
+      "startFrame": 1595,
+      "endFrame": 1601
+    },
+    {
+      "text": "Earth.",
+      "startFrame": 1600,
+      "endFrame": 1610
+    },
+    {
+      "text": "A",
+      "startFrame": 1614,
+      "endFrame": 1617
+    },
+    {
+      "text": "name",
+      "startFrame": 1616,
+      "endFrame": 1629
+    },
+    {
+      "text": "that",
+      "startFrame": 1629,
+      "endFrame": 1637
+    },
+    {
+      "text": "sounds",
+      "startFrame": 1636,
+      "endFrame": 1653
+    },
+    {
+      "text": "like",
+      "startFrame": 1652,
+      "endFrame": 1663
+    },
+    {
+      "text": "permanent",
+      "startFrame": 1663,
+      "endFrame": 1684
+    },
+    {
+      "text": "midnight",
+      "startFrame": 1683,
+      "endFrame": 1701
+    },
+    {
+      "text": "actually",
+      "startFrame": 1700,
+      "endFrame": 1721
+    },
+    {
+      "text": "describes",
+      "startFrame": 1720,
+      "endFrame": 1742
+    },
+    {
+      "text": "a",
+      "startFrame": 1742,
+      "endFrame": 1744
+    },
+    {
+      "text": "viewing",
+      "startFrame": 1743,
+      "endFrame": 1758
+    },
+    {
+      "text": "angle.",
+      "startFrame": 1758,
+      "endFrame": 1776
+    },
+    {
+      "text": "Next",
+      "startFrame": 1798,
+      "endFrame": 1813
+    },
+    {
+      "text": "time",
+      "startFrame": 1813,
+      "endFrame": 1823
+    },
+    {
+      "text": "you",
+      "startFrame": 1822,
+      "endFrame": 1827
+    },
+    {
+      "text": "find",
+      "startFrame": 1826,
+      "endFrame": 1840
+    },
+    {
+      "text": "that",
+      "startFrame": 1840,
+      "endFrame": 1846
+    },
+    {
+      "text": "familiar",
+      "startFrame": 1846,
+      "endFrame": 1863
+    },
+    {
+      "text": "marking,",
+      "startFrame": 1863,
+      "endFrame": 1882
+    },
+    {
+      "text": "let",
+      "startFrame": 1886,
+      "endFrame": 1892
+    },
+    {
+      "text": "it",
+      "startFrame": 1892,
+      "endFrame": 1896
+    },
+    {
+      "text": "stand",
+      "startFrame": 1896,
+      "endFrame": 1909
+    },
+    {
+      "text": "in",
+      "startFrame": 1908,
+      "endFrame": 1913
+    },
+    {
+      "text": "for",
+      "startFrame": 1913,
+      "endFrame": 1920
+    },
+    {
+      "text": "the",
+      "startFrame": 1919,
+      "endFrame": 1923
+    },
+    {
+      "text": "nose",
+      "startFrame": 1923,
+      "endFrame": 1931
+    },
+    {
+      "text": "in",
+      "startFrame": 1931,
+      "endFrame": 1933
+    },
+    {
+      "text": "our",
+      "startFrame": 1933,
+      "endFrame": 1944
+    },
+    {
+      "text": "experiment.",
+      "startFrame": 1943,
+      "endFrame": 1969
+    },
+    {
+      "text": "Its",
+      "startFrame": 1973,
+      "endFrame": 1982
+    },
+    {
+      "text": "steady",
+      "startFrame": 1981,
+      "endFrame": 1994
+    },
+    {
+      "text": "gaze",
+      "startFrame": 1994,
+      "endFrame": 2004
+    },
+    {
+      "text": "is",
+      "startFrame": 2003,
+      "endFrame": 2009
+    },
+    {
+      "text": "a",
+      "startFrame": 2009,
+      "endFrame": 2011
+    },
+    {
+      "text": "sign",
+      "startFrame": 2010,
+      "endFrame": 2020
+    },
+    {
+      "text": "of",
+      "startFrame": 2020,
+      "endFrame": 2023
+    },
+    {
+      "text": "motion.",
+      "startFrame": 2023,
+      "endFrame": 2043
+    },
+    {
+      "text": "A",
+      "startFrame": 2047,
+      "endFrame": 2049
+    },
+    {
+      "text": "whole",
+      "startFrame": 2049,
+      "endFrame": 2058
+    },
+    {
+      "text": "rotating",
+      "startFrame": 2058,
+      "endFrame": 2077
+    },
+    {
+      "text": "world",
+      "startFrame": 2077,
+      "endFrame": 2085
+    },
+    {
+      "text": "is",
+      "startFrame": 2084,
+      "endFrame": 2090
+    },
+    {
+      "text": "keeping",
+      "startFrame": 2089,
+      "endFrame": 2104
+    },
+    {
+      "text": "time.",
+      "startFrame": 2104,
+      "endFrame": 2125
+    }
+  ]
+}

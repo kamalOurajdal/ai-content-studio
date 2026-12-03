@@ -1,0 +1,84 @@
+{
+  "name": "Studio • Failed production notifications",
+  "nodes": [
+    {
+      "id": "eb777936-0847-5dd5-b2a0-884362d9b1f4",
+      "name": "Scheduled run",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/5 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9feaf5eb-1c7d-5dcd-ae03-8178190f0dd5",
+      "name": "Call Studio API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/v1/automation/notifications/failed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "797dc2c0-4ce5-5116-834d-ce18c8f6dd1b",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Failed production notifications\nSet HTTP Header Auth on the Studio request to Authorization: Bearer <operator token>. Assign a separate inbound header credential to any Webhook node. Inspect failed executions before retrying.\nImport inactive, test with the mock Studio, then activate.",
+        "width": 540,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Scheduled run": {
+      "main": [
+        [
+          {
+            "node": "Call Studio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "versionId": "cb0b3d88-9f87-5d85-a091-d8b1f8b20f57",
+  "tags": []
+}

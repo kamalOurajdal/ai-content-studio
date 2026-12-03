@@ -1,0 +1,94 @@
+{
+  "name": "Studio • Manual idea submission",
+  "nodes": [
+    {
+      "id": "a0a297d2-7f45-5832-9dfe-dde3fa2a849c",
+      "name": "Authenticated request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studio-manual-idea",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "5270630c-fc07-51bd-ace6-1775399664ca"
+    },
+    {
+      "id": "a5253706-db85-5b72-9dd6-401bd3d98f6a",
+      "name": "Call Studio API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/v1/projects",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.headers['idempotency-key'] || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "retryOnFail": false,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "33a2ba39-a952-5b75-831f-63387b7f9589",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Manual idea submission\nSet HTTP Header Auth on the Studio request to Authorization: Bearer <operator token>. Assign a separate inbound header credential to any Webhook node. Inspect failed executions before retrying.\nImport inactive, test with the mock Studio, then activate.",
+        "width": 540,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated request": {
+      "main": [
+        [
+          {
+            "node": "Call Studio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "versionId": "dbbaf0b6-7b4b-5ad7-8962-6d7890965985",
+  "tags": []
+}

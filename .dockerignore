@@ -1,0 +1,16 @@
+.git
+.env
+.studio
+.tools
+.venv
+**/node_modules
+**/dist
+**/.angular
+**/__pycache__
+.pytest_cache
+.ruff_cache
+examples/lunar-rotation
+.aws
+.codex
+.agents
+.vscode

@@ -1,0 +1,112 @@
+{
+  "name": "Studio • Telegram text, voice and callbacks",
+  "nodes": [
+    {
+      "id": "61460df1-e3ea-5568-b026-a6f84949b5c8",
+      "name": "Authorized Telegram updates",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "9dba86c5-a738-5a43-aa51-1959b1a4d0d3",
+      "name": "Call Studio API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/v1/automation/telegram",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "retryOnFail": false,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "9cc1da47-33fd-5109-a8f3-208f2c3cf5da",
+      "name": "Reply to authorized operator",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        500,
+        180
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "b9363d82-1660-5670-aaad-89da20095f1d",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Telegram text, voice and callbacks\nSet HTTP Header Auth on the Studio request to Authorization: Bearer <operator token>. Select the bot credential on both Telegram nodes. The API checks a private chat and allowed sender.\nImport inactive, test with the mock Studio, then activate.",
+        "width": 540,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Authorized Telegram updates": {
+      "main": [
+        [
+          {
+            "node": "Call Studio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Studio API": {
+      "main": [
+        [
+          {
+            "node": "Reply to authorized operator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "versionId": "5b549f9a-cddc-5ece-afbb-1a707f8ae11a",
+  "tags": []
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Studio • Human approval callback",
+  "nodes": [
+    {
+      "id": "b7bd62eb-efa1-515d-b361-1013d8a14442",
+      "name": "Authenticated request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studio-approval",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "b1986cbc-2fe9-516d-8e7b-5d3f521c0295"
+    },
+    {
+      "id": "39ef1ef3-d894-5628-9e85-fcc8cba7fefa",
+      "name": "Call Studio API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://api:8000/api/v1/projects/{{ encodeURIComponent($json.body.project_id) }}/{{ $json.body.decision === 'approve' ? 'approve' : 'reject' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({version:$json.body.version,reason:$json.body.reason || ''}) }}"
+      },
+      "retryOnFail": false,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "516bc461-dfcb-58fd-87d5-adc06e63cbf8",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Human approval callback\nSet HTTP Header Auth on the Studio request to Authorization: Bearer <operator token>. Assign a separate inbound header credential to any Webhook node. Inspect failed executions before retrying.\nImport inactive, test with the mock Studio, then activate.",
+        "width": 540,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated request": {
+      "main": [
+        [
+          {
+            "node": "Call Studio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "versionId": "fce09aa7-3938-5e16-9f4d-3d03aa1902e2",
+  "tags": []
+}

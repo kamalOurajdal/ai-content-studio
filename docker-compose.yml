@@ -1,0 +1,95 @@
+name: ai-content-studio
+x-runtime: &runtime
+  image: ai-content-studio:local
+  build:
+    context: .
+    dockerfile: infrastructure/Dockerfile
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:?Run make init}@db:5432/studio
+    WORKFLOW_MODE: temporal
+    TEMPORAL_ADDRESS: temporal:7233
+    STUDIO_DATA: /data
+    VIDEO_RENDERER: ${VIDEO_RENDERER:-remotion}
+  volumes:
+    - media:/data
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:16.11-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make init}
+      POSTGRES_DB: studio
+    healthcheck:
+      test: ["CMD","pg_isready","-U","studio","-d","studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+    volumes:
+      - db:/var/lib/postgresql/data
+  temporal:
+    image: temporalio/auto-setup:1.27.2
+    restart: unless-stopped
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: studio
+      POSTGRES_PWD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_SEEDS: db
+    depends_on:
+      db: {condition: service_healthy}
+  init:
+    <<: *runtime
+    restart: "no"
+    command: ["sh","-ec","python -m studio.cli migrate && python -m studio.cli seed"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *runtime
+    command: ["python","-m","studio.worker"]
+    environment:
+      <<: *env
+      WORKER_QUEUES: control,research,script,image,audio,quality
+    depends_on:
+      init: {condition: service_completed_successfully}
+      temporal: {condition: service_started}
+  render:
+    <<: *runtime
+    command: ["python","-m","studio.worker"]
+    shm_size: 1gb
+    environment:
+      <<: *env
+      WORKER_QUEUES: render
+      RENDER_CONCURRENCY: 2
+    depends_on:
+      init: {condition: service_completed_successfully}
+      temporal: {condition: service_started}
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.6
+    profiles: ["automation"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      GENERIC_TIMEZONE: America/New_York
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - automation:/home/node/.n8n
+      - ./workflows/n8n:/imports:ro
+volumes:
+  db:
+  media:
+  automation:

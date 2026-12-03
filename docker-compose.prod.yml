@@ -1,0 +1,18 @@
+services:
+  api:
+    ports: !reset []
+  proxy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    environment:
+      STUDIO_DOMAIN: ${STUDIO_DOMAIN:?Set the authorized DNS name}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  certificates:
+  proxy_config:

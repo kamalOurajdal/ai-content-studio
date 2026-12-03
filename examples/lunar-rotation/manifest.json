@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "title": "Why does the Moon always show us the same face?",
+  "project_id": "3bae01088fa940e38db292db75945298",
+  "script_review": {
+    "prompt_version": "offline-editor-1",
+    "review": "operator required",
+    "word_count": 181,
+    "kind": "educational"
+  },
+  "media_provider": "procedural",
+  "voice": "CMU Flite SLT",
+  "audio_bed": "original synthesized tones",
+  "composition": "composition.json",
+  "captions": "captions.vtt",
+  "audio": "narration.wav",
+  "source_evidence": {
+    "kind": "educational",
+    "method": "curated offline evidence",
+    "sources": [
+      {
+        "id": "nasa",
+        "url": "https://science.nasa.gov/moon/facts/",
+        "publisher": "NASA",
+        "publication_date": null,
+        "reviewed": "2026-12-03"
+      },
+      {
+        "id": "esa",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2021/09/Moon_facts_The_far_side_of_the_Moon",
+        "publisher": "ESA",
+        "publication_date": "2021-09-29",
+        "reviewed": "2026-12-03"
+      }
+    ],
+    "claims": [
+      {
+        "claim": "The Moon rotates once for every orbit around Earth.",
+        "sources": [
+          "nasa",
+          "esa"
+        ]
+      },
+      {
+        "claim": "The far side receives sunlight.",
+        "sources": [
+          "nasa",
+          "esa"
+        ]
+      }
+    ],
+    "requires_editor": true
+  },
+  "render_settings": {
+    "renderer": "remotion",
+    "audio": "FFmpeg two-pass loudness normalization",
+    "frame_rate": 30
+  },
+  "signed_off": false,
+  "approval_record": "database",
+  "revision": 1,
+  "sha256": "6e26eb35e8daf6ff6ed0b9dae441db30107a0b32b7660932d8a7d03f64af7a33"
+}

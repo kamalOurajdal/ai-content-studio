@@ -1,0 +1,6 @@
+{
+  "economy":{"generated_scene_stride":4,"caption_style":"phrase","minimum_editorial_review":true},
+  "balanced":{"generated_scene_stride":2,"caption_style":"highlight","minimum_editorial_review":true},
+  "premium":{"generated_scene_stride":1,"caption_style":"karaoke","minimum_editorial_review":true},
+  "custom":{"generated_scene_stride":1,"caption_style":"phrase","minimum_editorial_review":true}
+}

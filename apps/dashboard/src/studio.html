@@ -1,0 +1,469 @@
+@if (!me()) {
+<main class="login">
+  <section class="login-left">
+    <div class="wordmark"><i class="logo"></i><strong>Studio</strong></div>
+    <div class="login-copy">
+      <p class="kicker">AI CONTENT AUTOMATION STUDIO</p>
+      <h1>Production<br />workspace.</h1>
+      <p>Sign in to produce videos, review cuts and schedule releases.</p>
+      <form (submit)="$event.preventDefault();login()">
+        <label
+          >Operator token<input
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your access token"
+            [formControl]="token"
+        /></label>
+        @if(error()){
+        <p class="alert" role="alert">{{error()}}</p>
+        }<button class="primary" [disabled]="busy()||token.invalid">
+          {{busy()?'Connecting…':'Open workspace'}}
+        </button>
+      </form>
+    </div>
+    <small>Local access · Use the operator token from your Studio environment.</small>
+  </section>
+  <aside class="login-art">
+    <img
+      src="atlas-cover.jpg"
+      alt="An original lunar atlas illustration from the studio's sample film"
+    />
+    <div>
+      <p class="kicker">SAMPLE FILM</p>
+      <h2>The familiar face<br />of the Moon</h2>
+      <p>Original motion study · The Observatory</p>
+    </div>
+  </aside>
+</main>
+} @else {
+<div class="layout">
+  <aside class="sidebar" [class.open]="mobile()">
+    <div class="wordmark"><i class="logo"></i><strong>Studio</strong></div>
+    <nav aria-label="Workspace">
+      @for (link of nav; track link[0];let i=$index){@if(i===0||i===6){
+      <p class="nav-label">{{i===0?'PRODUCTION':'WORKSPACE'}}</p>
+      }
+      <a
+        [routerLink]="['/',link[0]]"
+        [class.active]="page()===link[0]"
+        [attr.aria-current]="page()===link[0]?'page':null"
+        ><span class="nav-icon" aria-hidden="true"
+          >{{['◫','✧','⌁','▤','☑','▦','⊞','▥','⌘','◉','⚙'][i]}}</span
+        >{{link[1]}}</a
+      >}
+    </nav>
+    <div class="operator">
+      <span class="avatar">S</span>
+      <div><b>{{me()?.workspace_id | titlecase}}</b><small>{{me()?.role | titlecase}}</small></div>
+      <button class="icon" (click)="logout()" title="Sign out" aria-label="Sign out">⏻</button>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header>
+      <button class="mobile-toggle" (click)="mobile.set(!mobile())" aria-label="Toggle navigation">
+        ☰</button
+      ><span>Workspace <b>/</b> {{selected()?'Video Projects':title()}}</span
+      ><button class="icon" (click)="toggleTheme()" aria-label="Switch theme">
+        {{dark()?'☼':'☾'}}
+      </button>
+    </header>
+    <main class="content">
+      <div class="page-title">
+        <div>
+          <p class="kicker">{{selected()?'PROJECT REVIEW':'PRODUCTION WORKSPACE'}}</p>
+          <h1>{{title()}}</h1>
+        </div>
+        @if(page()==='overview'||(page()==='projects'&&!selected())){<a
+          class="primary"
+          routerLink="/studio"
+          >＋ New project</a
+        >}
+      </div>
+      @if(error()){
+      <p class="alert" role="alert">{{error()}}</p>
+      }@if(notice()){
+      <p class="feedback" role="status">{{notice()}}</p>
+      } @if(selected();as p){
+      <div class="detail-grid">
+        <div class="panel player">
+          @if(p.assets['preview.mp4']){<video
+            controls
+            playsinline
+            [src]="p.assets['preview.mp4']"
+            [poster]="p.assets['thumbnail.jpg']"
+          ></video
+          >}@else{
+          <p>Preview appears after rendering.</p>
+          }
+        </div>
+        <section class="panel">
+          <div class="row">
+            <span class="pill">{{state(p.status)}}</span><span>Revision {{p.version}}</span>
+          </div>
+          <h2>Production details</h2>
+          <p>{{p.idea}}</p>
+          <dl>
+            <dt>Profile</dt>
+            <dd>{{p.profile | titlecase}}</dd>
+            <dt>Format</dt>
+            <dd>{{p.content_type | titlecase}}</dd>
+            <dt>Target duration</dt>
+            <dd>{{p.duration_seconds}} seconds</dd>
+            <dt>Budget</dt>
+            <dd>USD {{p.budget_usd}}</dd>
+          </dl>
+          @if(p.error){
+          <p class="alert">{{p.error}}</p>
+          } @if(p.status==='AWAITING_APPROVAL'&&me()?.role==='admin'){<label
+            >Review notes<input [formControl]="reason" placeholder="Optional feedback"
+          /></label>
+          <div class="actions">
+            <button class="primary" (click)="action('approve')" [disabled]="busy()">
+              Approve revision</button
+            ><button (click)="action('reject')" [disabled]="busy()">Reject</button>
+          </div>
+          } @if(p.status==='APPROVED'||p.status==='SCHEDULED'){
+          <h3>Schedule development delivery</h3>
+          <label
+            >Destination<select [formControl]="platform">
+              @for(v of ['youtube','instagram','facebook','tiktok'];track v){
+              <option [value]="v">{{v | titlecase}}</option>
+              }
+            </select></label
+          ><label
+            >Time in your browser’s timezone<input
+              type="datetime-local"
+              [formControl]="time" /></label
+          ><button (click)="schedule()" [disabled]="busy()||!time.value">Schedule simulation</button
+          >} @if(p.status==='FAILED'||p.status==='CANCELLED'){<button
+            (click)="action('retry')"
+            [disabled]="busy()"
+          >
+            Retry from checkpoint</button
+          >}
+          @if(!['FAILED','CANCELLED','PUBLISHED','REJECTED','PUBLISHING'].includes(p.status)){<button
+            class="quiet"
+            (click)="action('cancel')"
+            [disabled]="busy()"
+          >
+            Cancel production</button
+          >}
+        </section>
+      </div>
+      <section class="panel">
+        <div class="row">
+          <h2>Storyboard</h2>
+          @if(p.scenes.length&&['AWAITING_APPROVAL','APPROVED','REJECTED','FAILED','CANCELLED','SCHEDULED'].includes(p.status)&&!editing()){<button
+            (click)="edit()"
+          >
+            Edit scenes</button
+          >}
+        </div>
+        @if(editing()){@for(s of sceneDrafts;track s.id){<label
+          >Scene title<input [value]="s.title" (input)="s.title=$any($event.target).value" /></label
+        ><label
+          >Narration<textarea
+            [value]="s.narration"
+            (input)="s.narration=$any($event.target).value"
+          ></textarea></label
+        >}
+        <div class="actions">
+          <button class="primary" (click)="save()" [disabled]="busy()">Save new revision</button
+          ><button (click)="editing.set(false)">Discard edits</button>
+        </div>
+        } @else{@for(s of p.scenes;track s.id){
+        <article class="scene">
+          <b>{{s.title}}</b>
+          <p>{{s.narration}}</p>
+          @if(['AWAITING_APPROVAL','APPROVED','REJECTED','FAILED'].includes(p.status)){<button
+            class="quiet"
+            (click)="regenerate(s.id)"
+            [disabled]="busy()"
+          >
+            Regenerate scene</button
+          >}
+        </article>
+        }@empty{
+        <p>Waiting for script generation.</p>
+        }}
+      </section>
+      @if(p.quality){
+      <section class="panel">
+        <h2>Quality report</h2>
+        <p>{{p.quality['passed']?'Technical checks passed':'Quality checks require attention'}}</p>
+        <details>
+          <summary>Measurements and issues</summary>
+          <pre>{{p.quality | json}}</pre>
+        </details>
+      </section>
+      } @if(p.assets['final.mp4']){
+      <section class="panel">
+        <h2>Exports</h2>
+        <div class="actions">
+          @for(n of ['final.mp4','captions.srt','captions.vtt','words.json','manifest.json'];track
+          n){<a [href]="p.assets[n]" [attr.download]="n">{{n}}</a>}
+        </div>
+      </section>
+      }
+      <section class="panel">
+        <h2>Production history</h2>
+        @for(e of p.events;track $index){
+        <div class="line">
+          <span>{{e.message}}</span><small>{{e.created_at | date:'medium'}}</small>
+        </div>
+        }
+      </section>
+      } @else {@switch(page()){ @case('overview'){
+      <div class="stat-grid">
+        @for(stat of [['Projects',projects().length],['Awaiting
+        review',review().length],['Scheduled',scheduledCount()],['Published',analytics()?.published_count||0]];track
+        stat[0]){
+        <div class="stat"><span>{{stat[0]}}</span><strong>{{stat[1]}}</strong></div>
+        }
+      </div>
+      <div class="overview-grid">
+        <section class="panel">
+          <div class="row">
+            <h2>Recent projects</h2>
+            <a routerLink="/projects">View all</a>
+          </div>
+          @for(p of projects().slice(0,5);track p.id){<a
+            class="project-row"
+            [routerLink]="['/projects',p.id]"
+            ><b>{{p.title}}</b><span class="pill">{{state(p.status)}}</span></a
+          >}@empty{
+          <p class="empty">Your first project starts with an idea.</p>
+          <a routerLink="/studio">Open Content Studio</a>}
+        </section>
+        <section class="sample-card">
+          <img src="atlas-cover.jpg" alt="Lunar rotation sample artwork" />
+          <div>
+            <p class="kicker">SAMPLE PRODUCTION</p>
+            <h2>The familiar face of the Moon</h2>
+            <a routerLink="/studio" (click)="lunarExample()">Use this idea</a>
+          </div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Review queue</h2>
+        @for(p of review();track p.id){<a class="project-row" [routerLink]="['/projects',p.id]"
+          >{{p.title}}<span>Review revision {{p.version}}</span></a
+        >}@empty{
+        <p>No videos are waiting for approval.</p>
+        }
+      </section>
+      } @case('studio'){
+      <form class="panel form-panel" [formGroup]="studio" (ngSubmit)="submit()">
+        <h2>Project brief</h2>
+        <label
+          >Video idea<textarea
+            formControlName="idea"
+            placeholder="Describe the story, question or scene you want to bring to life."
+            rows="4"
+          ></textarea>
+        </label>
+        <div class="fields">
+          <label
+            >Channel<select formControlName="channel_id">
+              @for(c of channels();track c.id){
+              <option [value]="c.id">{{c.name}}</option>
+              }
+            </select></label
+          ><label
+            >Content type<select formControlName="content_type">
+              @for(v of ['fiction','educational','factual','speculative'];track v){
+              <option [value]="v">{{v | titlecase}}</option>
+              }
+            </select></label
+          ><label
+            >Production profile<select formControlName="profile">
+              @for(v of ['economy','balanced','premium'];track v){
+              <option [value]="v">{{v | titlecase}}</option>
+              }
+            </select></label
+          ><label
+            >Target seconds<input
+              type="number"
+              min="65"
+              max="90"
+              formControlName="duration_seconds" /></label
+          ><label
+            >Budget in USD<input type="number" min="0" step="0.01" formControlName="budget_usd"
+          /></label>
+        </div>
+        <p>
+          Offline factual production includes a verified lunar rotation example. Fiction accepts
+          your own premise.
+        </p>
+        <div class="actions">
+          <button class="primary" [disabled]="studio.invalid||busy()">Create project</button
+          ><button type="button" (click)="lunarExample()">Use lunar example</button>
+        </div>
+      </form>
+      } @case('projects'){<ng-container *ngTemplateOutlet="list"></ng-container>}
+      @case('approvals'){<ng-container *ngTemplateOutlet="list"></ng-container>} @case('trends'){
+      <section class="panel">
+        <div class="row">
+          <h2>Topic recommendations</h2>
+          <button class="primary" (click)="discover()" [disabled]="busy()">Discover topics</button>
+        </div>
+        @for(t of topics();track t.id){
+        <article class="topic">
+          <div>
+            <small>{{t.source}} · {{t.country}}</small>
+            <h3>{{t.title}}</h3>
+            <p>
+              Topic score {{t.score}} / 100 @if(t.url){·
+              <a [href]="t.url" target="_blank" rel="noreferrer">Source</a>}
+            </p>
+          </div>
+          <button (click)="seedIdea(t)">Use topic</button>
+        </article>
+        }@empty{
+        <p>Run discovery to load your configured sources.</p>
+        }
+      </section>
+      } @case('calendar'){
+      <section class="panel">
+        <div class="row">
+          <h2>{{calendarMonth() | date:'MMMM yyyy'}}</h2>
+          <div class="actions">
+            <button (click)="shiftMonth(-1)" aria-label="Previous month">Previous</button
+            ><button (click)="shiftMonth(1)" aria-label="Next month">Next</button>
+          </div>
+        </div>
+        <label
+          >Calendar timezone<select
+            [value]="displayZone()"
+            (change)="displayZone.set($any($event.target).value)"
+          >
+            @for(z of [displayZone(),'America/New_York','Africa/Casablanca','UTC'];track $index){
+            <option [value]="z">{{z}}</option>
+            }
+          </select></label
+        >
+        <div class="calendar">
+          @for(day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];track day){<b>{{day}}</b>}
+          @for(cell of calendarDays();track $index){
+          <div [class.blank]="!cell.day">
+            <small>{{cell.day}}</small>@for(job of cell.posts;track job.id){<a
+              [routerLink]="['/projects',job.project_id]"
+              >{{job.platform}}</a
+            >}
+          </div>
+          }
+        </div>
+        <h2>Scheduled releases</h2>
+        @for(j of posts();track j.id){<a
+          class="project-row"
+          [routerLink]="['/projects',j.project_id]"
+          ><div>
+            <b>{{j.platform | titlecase}}</b>
+            <p>{{j.scheduled_at | date:'medium'}}</p>
+          </div>
+          <span class="pill">{{state(j.status)}}</span></a
+        >}@empty{
+        <p>Schedule an approved revision to add a release.</p>
+        }
+      </section>
+      } @case('channels'){
+      <section class="panel">
+        <h2>Your channels</h2>
+        @for(c of channels();track c.id){
+        <article class="scene">
+          <h3>{{c.name}}</h3>
+          <p>{{c.niche}} · {{c.language}} · {{c.timezone}}</p>
+        </article>
+        }
+      </section>
+      @if(me()?.role==='admin'){
+      <form class="panel" (submit)="$event.preventDefault();addChannel()">
+        <h2>Add channel</h2>
+        <div class="fields">
+          <label>Name<input [formControl]="channelName" /></label
+          ><label>Niche<input [formControl]="niche" /></label
+          ><label>Timezone<input [formControl]="zone" /></label>
+        </div>
+        <button [disabled]="busy()||!channelName.value||!niche.value">Create channel</button>
+      </form>
+      }} @case('providers'){
+      <div class="cards">
+        @for(p of providers();track p.id){
+        <section class="panel">
+          <small>{{p.mode | titlecase}}</small>
+          <h2>{{p.name}}</h2>
+          <p>{{p.capabilities.join(' · ')}}</p>
+          <span class="pill">{{p.enabled?'Enabled':'Disabled'}}</span>
+        </section>
+        }
+      </div>
+      } @case('costs'){@if(budget();as b){
+      <section class="panel">
+        <h2>Workspace spending</h2>
+        <dl>
+          <dt>Actual</dt>
+          <dd>USD {{b.actual_usd}}</dd>
+          <dt>Reserved</dt>
+          <dd>USD {{b.reserved_usd}}</dd>
+          <dt>Estimated</dt>
+          <dd>USD {{b.estimated_usd}}</dd>
+          <dt>Daily limit</dt>
+          <dd>USD {{b.daily_limit_usd}}</dd>
+          <dt>Monthly limit</dt>
+          <dd>USD {{b.monthly_limit_usd}}</dd>
+        </dl>
+      </section>
+      }} @case('analytics'){
+      <section class="panel">
+        <h2>Platform performance</h2>
+        <p>{{analytics()?.availability}}</p>
+        @if(analytics()?.snapshots?.length){@for(tip of analytics()?.recommendations;track tip){
+        <p>{{tip}}</p>
+        }
+        <pre>{{analytics()?.snapshots | json}}</pre>
+        }@else{
+        <p>
+          Views, retention and watch time are unavailable until an authorized account supplies them.
+        </p>
+        }
+      </section>
+      } @case('settings'){
+      <section class="panel">
+        <h2>Runtime settings</h2>
+        <dl>
+          @for(k of settingKeys();track k){
+          <dt>{{k.replaceAll('_',' ') | titlecase}}</dt>
+          <dd>{{settings()[k]}}</dd>
+          }
+        </dl>
+        <p>Deployment configuration is managed on the Studio server.</p>
+        <button (click)="toggleTheme()">Switch to {{dark()?'light':'dark'}} theme</button>
+      </section>
+      } }}
+      <ng-template #list
+        ><section class="panel">
+          <div class="row">
+            <h2>{{page()==='approvals'?'Awaiting review':'Project library'}}</h2>
+            <input
+              class="search"
+              placeholder="Search projects"
+              aria-label="Search projects"
+              [value]="filter()"
+              (input)="filter.set($any($event.target).value)"
+            />
+          </div>
+          @for(p of listed();track p.id){<a class="project-row" [routerLink]="['/projects',p.id]"
+            ><div>
+              <b>{{p.title}}</b>
+              <p>{{p.created_at | date:'mediumDate'}} · Revision {{p.version}}</p>
+            </div>
+            <span class="pill">{{state(p.status)}}</span></a
+          >}@empty{
+          <p>No matching projects.</p>
+          }
+        </section></ng-template
+      >
+    </main>
+  </div>
+</div>
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Studio • Daily topic discovery",
+  "nodes": [
+    {
+      "id": "7c2238d1-e939-58bd-8b4b-c80c6c4ffc58",
+      "name": "Scheduled run",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "678275c2-13b6-566e-8749-e57c4e44692b",
+      "name": "Call Studio API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/v1/trends/discover",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "77a6da8a-409d-5190-b5d8-77983266e274",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ],
+      "parameters": {
+        "content": "## Daily topic discovery\nSet HTTP Header Auth on the Studio request to Authorization: Bearer <operator token>. Assign a separate inbound header credential to any Webhook node. Inspect failed executions before retrying.\nImport inactive, test with the mock Studio, then activate.",
+        "width": 540,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Scheduled run": {
+      "main": [
+        [
+          {
+            "node": "Call Studio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "versionId": "3f58f187-0f2c-5216-b7ad-cd49a912bb5e",
+  "tags": []
+}
