@@ -29,7 +29,9 @@ async def youtube_chart(country):
     for item in response.json().get("items", []):
         identifier = item.get("id", "")
         snippet = item.get("snippet", {})
-        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", identifier) or not snippet.get("title"):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", identifier) or not snippet.get(
+            "title"
+        ):
             continue
         url = "https://www.youtube.com/watch?v=" + identifier
         items.append(
@@ -56,7 +58,8 @@ async def embeddings(titles, model):
         for offset in range(0, len(titles), 32):
             group = titles[offset : offset + 32]
             response = await client.post(
-                "http://127.0.0.1:11434/api/embed", json={"model": model, "input": group, "truncate": False}
+                "http://127.0.0.1:11434/api/embed",
+                json={"model": model, "input": group, "truncate": False},
             )
             response.raise_for_status()
             chunk = response.json().get("embeddings")
@@ -66,7 +69,10 @@ async def embeddings(titles, model):
                 if (
                     not isinstance(v, list)
                     or not 1 <= len(v) <= 8192
-                    or any(not isinstance(x, (int, float)) or not math.isfinite(x) for x in v)
+                    or any(
+                        not isinstance(x, (int, float)) or not math.isfinite(x)
+                        for x in v
+                    )
                 ):
                     raise Problem(502, "Invalid semantic embedding")
                 norm = math.sqrt(sum(x * x for x in v))
@@ -77,4 +83,7 @@ async def embeddings(titles, model):
 
 
 def near(vector, reference):
-    return len(vector) == len(reference) and sum(x * y for x, y in zip(vector, reference)) >= 0.88
+    return (
+        len(vector) == len(reference)
+        and sum(x * y for x, y in zip(vector, reference)) >= 0.88
+    )
