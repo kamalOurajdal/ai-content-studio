@@ -66,9 +66,7 @@ async def logs(request, call_next):
     count = (count if minute == current else 0) + 1
     buckets[key] = (current, count)
     if count > int(os.getenv("REQUESTS_PER_MINUTE", "600")):
-        return JSONResponse(
-            {"detail": "Request rate exceeded"}, 429, headers={"Retry-After": "60"}
-        )
+        return JSONResponse({"detail": "Request rate exceeded"}, 429, headers={"Retry-After": "60"})
     response = await call_next(request)
     response.headers["X-Request-ID"] = correlation
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -99,9 +97,7 @@ def ready():
     try:
         with tx() as c:
             c.execute(select(t.workspaces.c.id).limit(1))
-        if len(settings().signing) < 32 or not (
-            settings().token or os.getenv("STUDIO_OPERATORS")
-        ):
+        if len(settings().signing) < 32 or not (settings().token or os.getenv("STUDIO_OPERATORS")):
             raise ValueError()
     except Exception:
         raise Problem(503, "Database migrations or operator configuration required")
@@ -152,9 +148,7 @@ def channel_update(cid: Key, body: Channel, a: Admin):
         existing = (
             c.execute(
                 select(t.channels)
-                .where(
-                    t.channels.c.workspace_id == a.workspace_id, t.channels.c.id == cid
-                )
+                .where(t.channels.c.workspace_id == a.workspace_id, t.channels.c.id == cid)
                 .with_for_update()
             )
             .mappings()
@@ -164,28 +158,18 @@ def channel_update(cid: Key, body: Channel, a: Admin):
             raise Problem(404, "Channel not found")
         cfg = {**existing["config"], "mode": body.mode, "automatic_publishing": False}
         values = body.model_dump(exclude={"mode", "automatic_publishing"})
-        c.execute(
-            t.channels.update()
-            .where(t.channels.c.id == cid)
-            .values(**values, config=cfg)
-        )
+        c.execute(t.channels.update().where(t.channels.c.id == cid).values(**values, config=cfg))
         return {**existing, **values, "config": cfg}
 
 
 @api.get("/projects", response_model=list[ProjectOut])
-def projects(
-    a: Viewer, limit: Limit = 50, offset: Offset = 0, status: str | None = None
-):
+def projects(a: Viewer, limit: Limit = 50, offset: Offset = 0, status: str | None = None):
     q = select(t.projects).where(t.projects.c.workspace_id == a.workspace_id)
     if status:
         q = q.where(t.projects.c.status == status)
     with tx() as c:
         return (
-            c.execute(
-                q.order_by(t.projects.c.created_at.desc()).limit(limit).offset(offset)
-            )
-            .mappings()
-            .all()
+            c.execute(q.order_by(t.projects.c.created_at.desc()).limit(limit).offset(offset)).mappings().all()
         )
 
 
@@ -217,14 +201,8 @@ async def supply_research(pid: Key, body: Evidence, a: Editor):
         p = service.get_project(c, a.workspace_id, pid, True)
         service.check(p, body.version, {"FAILED", "REJECTED", "CANCELLED"})
         p["version"] += 1
-        c.execute(
-            t.projects.update()
-            .where(t.projects.c.id == pid)
-            .values(version=p["version"])
-        )
-        service.status(
-            c, p, "CREATED", "Source-checked evidence submitted for a new revision"
-        )
+        c.execute(t.projects.update().where(t.projects.c.id == pid).values(version=p["version"]))
+        service.status(c, p, "CREATED", "Source-checked evidence submitted for a new revision")
         service.add_revision(c, p, research=doc)
     return service.detail(a.workspace_id, pid)
 
@@ -235,9 +213,7 @@ def quality(pid: Key, a: Viewer):
 
 
 @api.get("/projects/{pid}/events")
-async def stream(
-    pid: Key, a: Viewer, request: Request, after: Annotated[int, Query(ge=0)] = 0
-):
+async def stream(pid: Key, a: Viewer, request: Request, after: Annotated[int, Query(ge=0)] = 0):
     with tx() as c:
         service.get_project(c, a.workspace_id, pid)
 
@@ -262,9 +238,7 @@ async def stream(
                 yield ": heartbeat\n\n"
             await asyncio.sleep(2)
 
-    return StreamingResponse(
-        events(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"}
-    )
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"})
 
 
 @api.patch("/projects/{pid}/storyboard", response_model=ProjectDetail)
@@ -304,9 +278,7 @@ def asset(pid: Key, version: int, name: str, expires: int, sig: str):
     if (
         not storage.valid_asset(name)
         or expires < int(time.time())
-        or not hmac.compare_digest(
-            storage.token(f"{pid}/v{version}/{name}", expires), sig
-        )
+        or not hmac.compare_digest(storage.token(f"{pid}/v{version}/{name}", expires), sig)
     ):
         raise Problem(403, "Invalid or expired asset link")
     if settings().bucket:
@@ -465,9 +437,7 @@ def analytics(a: Viewer):
                     t.publications.c.scheduled_at,
                     t.projects.c.profile,
                 )
-                .join(
-                    t.publications, t.publications.c.id == t.snapshots.c.publication_id
-                )
+                .join(t.publications, t.publications.c.id == t.snapshots.c.publication_id)
                 .join(t.projects, t.projects.c.id == t.publications.c.project_id)
                 .where(t.publications.c.workspace_id == a.workspace_id)
                 .order_by(t.snapshots.c.observed_at.desc())
@@ -485,9 +455,7 @@ def analytics(a: Viewer):
             "metrics": aggregate,
             "recommendations": recommendations,
             "availability": (
-                "Recorded provider metrics"
-                if rows
-                else "Awaiting authorized platform observations"
+                "Recorded provider metrics" if rows else "Awaiting authorized platform observations"
             ),
         }
 
@@ -520,11 +488,7 @@ class Dashboard(StaticFiles):
         try:
             return await super().get_response(path, scope)
         except HTTPException as exc:
-            if (
-                exc.status_code == 404
-                and "." not in Path(path).name
-                and not path.startswith("api/")
-            ):
+            if exc.status_code == 404 and "." not in Path(path).name and not path.startswith("api/"):
                 return await super().get_response("index.html", scope)
             raise
 

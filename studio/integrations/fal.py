@@ -39,9 +39,7 @@ class SceneRequest(BaseModel):
         data = {"prompt": self.prompt}
         if self.seed is not None:
             if self.family == "kling":
-                raise ValueError(
-                    "The selected Kling endpoint does not expose seed control"
-                )
+                raise ValueError("The selected Kling endpoint does not expose seed control")
             data["seed"] = self.seed
         if self.family == "flux":
             if self.seconds is not None:
@@ -56,9 +54,7 @@ class SceneRequest(BaseModel):
             raise ValueError("An explicit duration is required")
         if self.family == "kling":
             if not self.first_frame or self.seconds not in (5, 10):
-                raise ValueError(
-                    "Kling requires a first frame and a 5 or 10 second duration"
-                )
+                raise ValueError("Kling requires a first frame and a 5 or 10 second duration")
             data.update(
                 image_url=hosted_asset(self.first_frame, media_hosts),
                 duration=str(self.seconds),
@@ -147,38 +143,24 @@ class FalQueue:
 
         async def send() -> dict:
             body = json_object(
-                await request(
-                    self.client, "POST", url, headers=headers, data=payload, write=True
-                )
+                await request(self.client, "POST", url, headers=headers, data=payload, write=True)
             )
             try:
-                return FalHandle(
-                    family=scene.family, request_id=body["request_id"]
-                ).model_dump(mode="json")
+                return FalHandle(family=scene.family, request_id=body["request_id"]).model_dump(mode="json")
             except (KeyError, ValueError):
-                raise InvalidResponse(
-                    "Generation accepted without a valid request ID"
-                ) from None
+                raise InvalidResponse("Generation accepted without a valid request ID") from None
 
-        receipt = await self.journal.execute(
-            key, {"url": url, "payload": payload}, send
-        )
+        receipt = await self.journal.execute(key, {"url": url, "payload": payload}, send)
         return FalHandle.model_validate(receipt)
 
     async def status(self, handle: FalHandle) -> str:
-        body = json_object(
-            await request(
-                self.client, "GET", handle.url + "/status", headers=self._headers()
-            )
-        )
+        body = json_object(await request(self.client, "GET", handle.url + "/status", headers=self._headers()))
         if body.get("status") not in ("IN_QUEUE", "IN_PROGRESS", "COMPLETED"):
             raise InvalidResponse("Unexpected queue status")
         return body["status"]
 
     async def result(self, handle: FalHandle) -> dict:
-        return json_object(
-            await request(self.client, "GET", handle.url, headers=self._headers())
-        )
+        return json_object(await request(self.client, "GET", handle.url, headers=self._headers()))
 
     async def cancel(self, handle: FalHandle) -> None:
         await request(
